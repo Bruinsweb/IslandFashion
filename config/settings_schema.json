@@ -1,0 +1,49 @@
+[
+  {
+    "name": "Theme colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "navy_color",
+        "label": "Navy",
+        "default": "#0a1628"
+      },
+      {
+        "type": "color",
+        "id": "navy_light_color",
+        "label": "Navy light",
+        "default": "#162544"
+      },
+      {
+        "type": "color",
+        "id": "cream_color",
+        "label": "Cream",
+        "default": "#f5f0e8"
+      },
+      {
+        "type": "color",
+        "id": "gold_color",
+        "label": "Gold",
+        "default": "#c9a962"
+      },
+      {
+        "type": "color",
+        "id": "red_color",
+        "label": "Red",
+        "default": "#c41e3a"
+      },
+      {
+        "type": "color",
+        "id": "white_color",
+        "label": "White",
+        "default": "#ffffff"
+      },
+      {
+        "type": "color",
+        "id": "light_blue_color",
+        "label": "Light blue",
+        "default": "#38bdf8"
+      }
+    ]
+  }
+]

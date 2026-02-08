@@ -1,0 +1,256 @@
+<section class="customizer" id="customize">
+  <div class="customizer-grid">
+    <div class="customizer-preview">
+      <div class="preview-container">
+        <div class="preview-sweater">
+          <div class="preview-monogram-container">
+            <svg class="preview-monogram-svg" viewBox="0 0 160 160" id="monogramSvg">
+              <path class="monogram-diamond" d="M80 8 L152 80 L80 152 L8 80 Z" />
+              <text class="monogram-letter monogram-left" x="42" y="95" text-anchor="middle" id="letterLeft">{{ section.settings.initial_left }}</text>
+              <text class="monogram-letter monogram-center" x="80" y="105" text-anchor="middle" id="letterCenter">{{ section.settings.initial_center }}</text>
+              <text class="monogram-letter monogram-right" x="118" y="95" text-anchor="middle" id="letterRight">{{ section.settings.initial_right }}</text>
+            </svg>
+          </div>
+          <div class="preview-flag" id="previewFlag">{{ section.settings.default_flag }}</div>
+          <div class="preview-label">{{ section.settings.preview_label }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="customizer-options">
+      <div class="section-header">
+        <h2>{{ section.settings.heading }}</h2>
+        <p>{{ section.settings.subheading }}</p>
+      </div>
+
+      <div class="option-group">
+        <label class="option-label">{{ section.settings.initials_label }}</label>
+        <div class="initial-inputs">
+          <div class="initial-input-wrapper">
+            <input type="text" class="initial-input" maxlength="1" placeholder="{{ section.settings.initial_left }}" id="initial1">
+            <span>{{ section.settings.initial_left_label }}</span>
+          </div>
+          <div class="initial-input-wrapper">
+            <input type="text" class="initial-input center" maxlength="1" placeholder="{{ section.settings.initial_center }}" id="initial2">
+            <span>{{ section.settings.initial_center_label }}</span>
+          </div>
+          <div class="initial-input-wrapper">
+            <input type="text" class="initial-input" maxlength="1" placeholder="{{ section.settings.initial_right }}" id="initial3">
+            <span>{{ section.settings.initial_right_label }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="option-group">
+        <label class="option-label">{{ section.settings.flag_label }}</label>
+        <div class="flag-grid" id="flagGrid">
+          {% for block in section.blocks %}
+            {% if block.type == 'flag' %}
+              <button
+                class="flag-option{% if forloop.first %} selected{% endif %}"
+                type="button"
+                data-flag="{{ block.settings.emoji }}"
+                {{ block.shopify_attributes }}
+              >
+                {{ block.settings.emoji }}
+              </button>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="option-group">
+        <label class="option-label">{{ section.settings.size_label }}</label>
+        <div class="size-options">
+          {% assign size_index = 0 %}
+          {% for block in section.blocks %}
+            {% if block.type == 'size' %}
+              {% assign size_index = size_index | plus: 1 %}
+              <button
+                class="size-btn{% if size_index == section.settings.default_size_index %} selected{% endif %}"
+                type="button"
+                {{ block.shopify_attributes }}
+              >
+                {{ block.settings.size_label }}
+              </button>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="price-section">
+        <div class="price">{{ section.settings.price_text }} <span>{{ section.settings.price_subtext }}</span></div>
+        <a class="add-to-cart" href="{{ section.settings.cta_link }}">{{ section.settings.cta_label }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Customizer",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "MAKE IT YOURS"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Enter your initials, choose your flag, and create a one-of-a-kind quarter-zip sweater."
+    },
+    {
+      "type": "text",
+      "id": "preview_label",
+      "label": "Preview label",
+      "default": "Live Preview"
+    },
+    {
+      "type": "text",
+      "id": "initials_label",
+      "label": "Initials label",
+      "default": "Your Initials (Diamond Monogram)"
+    },
+    {
+      "type": "text",
+      "id": "initial_left",
+      "label": "Default left initial",
+      "default": "J"
+    },
+    {
+      "type": "text",
+      "id": "initial_center",
+      "label": "Default center initial",
+      "default": "C"
+    },
+    {
+      "type": "text",
+      "id": "initial_right",
+      "label": "Default right initial",
+      "default": "E"
+    },
+    {
+      "type": "text",
+      "id": "initial_left_label",
+      "label": "Left initial label",
+      "default": "First"
+    },
+    {
+      "type": "text",
+      "id": "initial_center_label",
+      "label": "Center initial label",
+      "default": "Last"
+    },
+    {
+      "type": "text",
+      "id": "initial_right_label",
+      "label": "Right initial label",
+      "default": "Middle"
+    },
+    {
+      "type": "text",
+      "id": "flag_label",
+      "label": "Flag label",
+      "default": "Select Your Country"
+    },
+    {
+      "type": "text",
+      "id": "default_flag",
+      "label": "Default flag",
+      "default": "🇺🇸"
+    },
+    {
+      "type": "text",
+      "id": "size_label",
+      "label": "Size label",
+      "default": "Size"
+    },
+    {
+      "type": "range",
+      "id": "default_size_index",
+      "label": "Default size selection",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "text",
+      "id": "price_text",
+      "label": "Price",
+      "default": "$89"
+    },
+    {
+      "type": "text",
+      "id": "price_subtext",
+      "label": "Price subtext",
+      "default": "USD / Free Shipping"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "CTA label",
+      "default": "Add to Cart"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "CTA link",
+      "default": "#"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "flag",
+      "name": "Flag",
+      "settings": [
+        {
+          "type": "text",
+          "id": "emoji",
+          "label": "Flag emoji",
+          "default": "🇺🇸"
+        }
+      ]
+    },
+    {
+      "type": "size",
+      "name": "Size",
+      "settings": [
+        {
+          "type": "text",
+          "id": "size_label",
+          "label": "Size label",
+          "default": "M"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 18,
+  "presets": [
+    {
+      "name": "Customizer",
+      "blocks": [
+        { "type": "flag", "settings": { "emoji": "🇺🇸" } },
+        { "type": "flag", "settings": { "emoji": "🇬🇧" } },
+        { "type": "flag", "settings": { "emoji": "🇨🇦" } },
+        { "type": "flag", "settings": { "emoji": "🇦🇺" } },
+        { "type": "flag", "settings": { "emoji": "🇮🇪" } },
+        { "type": "flag", "settings": { "emoji": "🇳🇱" } },
+        { "type": "flag", "settings": { "emoji": "🇩🇪" } },
+        { "type": "flag", "settings": { "emoji": "🇫🇷" } },
+        { "type": "flag", "settings": { "emoji": "🇮🇹" } },
+        { "type": "flag", "settings": { "emoji": "🇲🇽" } },
+        { "type": "flag", "settings": { "emoji": "🇵🇷" } },
+        { "type": "flag", "settings": { "emoji": "🇵🇱" } },
+        { "type": "size", "settings": { "size_label": "S" } },
+        { "type": "size", "settings": { "size_label": "M" } },
+        { "type": "size", "settings": { "size_label": "L" } },
+        { "type": "size", "settings": { "size_label": "XL" } },
+        { "type": "size", "settings": { "size_label": "2XL" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

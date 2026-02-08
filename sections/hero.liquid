@@ -1,0 +1,135 @@
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-tag">{{ section.settings.hero_tag }}</span>
+    <h1 class="hero-title">
+      {{ section.settings.title_line_1 }}
+      <span class="outline">{{ section.settings.title_outline }}</span><br>
+      {{ section.settings.title_line_2 }}
+      <span class="gold">{{ section.settings.title_gold }}</span><br>
+      {{ section.settings.title_line_3 }}
+    </h1>
+    <p class="hero-description">{{ section.settings.hero_description }}</p>
+    <div class="hero-cta">
+      {% if section.settings.primary_button_label != blank %}
+        <a class="btn-primary" href="{{ section.settings.primary_button_link }}">
+          {{ section.settings.primary_button_label }}
+        </a>
+      {% endif %}
+      {% if section.settings.secondary_button_label != blank %}
+        <a href="{{ section.settings.secondary_button_link }}" class="btn-secondary">
+          {{ section.settings.secondary_button_label }}
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+      {% endif %}
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="product-showcase">
+      <div class="floating-badge top-right">{{ section.settings.badge_primary }}</div>
+      <div class="floating-badge bottom-left">{{ section.settings.badge_secondary }}</div>
+      <div class="product-image-container">
+        {% if section.settings.hero_image != blank %}
+          <img
+            src="{{ section.settings.hero_image | image_url: width: 900 }}"
+            alt="{{ section.settings.hero_image.alt | escape }}"
+            class="hero-product-image"
+            loading="lazy"
+          >
+        {% else %}
+          {{ 'lifestyle-1' | placeholder_svg_tag: 'hero-product-image placeholder' }}
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero",
+  "settings": [
+    {
+      "type": "text",
+      "id": "hero_tag",
+      "label": "Tagline",
+      "default": "Premium Custom Apparel"
+    },
+    {
+      "type": "text",
+      "id": "title_line_1",
+      "label": "Title line 1",
+      "default": "YOUR"
+    },
+    {
+      "type": "text",
+      "id": "title_outline",
+      "label": "Outlined word",
+      "default": "INITIALS"
+    },
+    {
+      "type": "text",
+      "id": "title_line_2",
+      "label": "Title line 2",
+      "default": "YOUR"
+    },
+    {
+      "type": "text",
+      "id": "title_gold",
+      "label": "Gold word",
+      "default": "FLAG"
+    },
+    {
+      "type": "text",
+      "id": "title_line_3",
+      "label": "Title line 3",
+      "default": "YOUR STYLE"
+    },
+    {
+      "type": "textarea",
+      "id": "hero_description",
+      "label": "Description",
+      "default": "Handcrafted quarter-zip sweaters featuring your personalized diamond monogram and national flag. Premium quality, worldwide shipping."
+    },
+    {
+      "type": "text",
+      "id": "primary_button_label",
+      "label": "Primary button label",
+      "default": "Create Yours"
+    },
+    {
+      "type": "url",
+      "id": "primary_button_link",
+      "label": "Primary button link"
+    },
+    {
+      "type": "text",
+      "id": "secondary_button_label",
+      "label": "Secondary button label",
+      "default": "Learn More"
+    },
+    {
+      "type": "url",
+      "id": "secondary_button_link",
+      "label": "Secondary button link"
+    },
+    {
+      "type": "text",
+      "id": "badge_primary",
+      "label": "Top badge",
+      "default": "✨ Custom Made"
+    },
+    {
+      "type": "text",
+      "id": "badge_secondary",
+      "label": "Bottom badge",
+      "default": "🌍 Ships Worldwide"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero image"
+    }
+  ]
+}
+{% endschema %}

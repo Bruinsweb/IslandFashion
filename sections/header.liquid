@@ -1,0 +1,52 @@
+<header id="header" class="site-header">
+  <a href="{{ routes.root_url }}" class="logo">
+    <div class="logo-stripes"></div>
+    {{ section.settings.logo_text }}<span>{{ section.settings.logo_accent }}</span>
+  </a>
+  {% if section.settings.menu != blank %}
+    <nav class="site-nav" aria-label="Main">
+      {% for link in linklists[section.settings.menu].links %}
+        <a href="{{ link.url }}">{{ link.title }}</a>
+      {% endfor %}
+    </nav>
+  {% endif %}
+  <button class="menu-toggle" aria-label="Menu" aria-expanded="false" data-menu-toggle>
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+  <a class="cart-btn" href="{{ routes.cart_url }}">
+    {{ section.settings.cart_label }} ({{ cart.item_count }})
+  </a>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "text",
+      "id": "logo_text",
+      "label": "Logo text",
+      "default": "ISLAND"
+    },
+    {
+      "type": "text",
+      "id": "logo_accent",
+      "label": "Logo accent",
+      "default": ".FASHION"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu"
+    },
+    {
+      "type": "text",
+      "id": "cart_label",
+      "label": "Cart label",
+      "default": "Cart"
+    }
+  ]
+}
+{% endschema %}
